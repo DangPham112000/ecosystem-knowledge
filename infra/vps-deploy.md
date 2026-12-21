@@ -16,3 +16,13 @@
 
 - MongoDB: one shared instance, `ecosystem-mongo` in `/opt/ecosystem-mongo` (repo `ecosystem-infra`, DAN-90). App stacks join its `ecosystem` network, so it must be deployed before them. See [mongo.md](mongo.md).
 - Journei: the `Cross-Origin-Opener-Policy: same-origin-allow-popups` header must match in `frontend/vite.config.ts`, `frontend/nginx.conf` and `nginx/nginx.conf`. New backend variables must be added to `environment:` in `docker-compose.yml`.
+
+## Disk full
+
+The VPS root disk is 20 GB. When it fills, Mongo stops and every app fails; a stopped container drops out of Docker DNS, so apps report `getaddrinfo ENOTFOUND ecosystem-mongo`. Seen on 2026-12-21.
+
+- Check: `df -h /`, `docker system df`, `du -xh / --max-depth=3 | sort -h | tail`. Big container logs are `/var/lib/docker/containers/*/*-json.log`.
+- Safe cleanup: `truncate -s 0` on an oversized container log, `journalctl --vacuum-size=200M`, `docker image prune -a -f`, `docker builder prune -a -f`.
+- Never run `docker volume prune` or `docker system prune --volumes`: the Mongo data lives in a volume.
+- Then `docker restart ecosystem-mongo` (`docker compose up -d` does not restart a container that is still running but stuck) and check each app.
+- Every service caps its Docker logs (`logging: json-file`, `max-size: 10m`, `max-file: 3`); add that block to any new service.

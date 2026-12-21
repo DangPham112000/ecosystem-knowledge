@@ -18,6 +18,7 @@ One `mongo:7` container, `ecosystem-mongo`, with authentication on, deployed to 
 - Deploy: pushing `mongo/**` or `core/**` to `main` of `ecosystem-infra` (or running "Deploy shared infra" by hand). The workflow runs `doppler run -- docker compose up -d --wait`, then `ensure-users.js`, which creates missing users and resets passwords and roles. Doppler project `ecosystem-infra/prd` only references `shared/prd` (`MONGO_*`, `VPS_*`).
 - Changing an app password: change it in `shared/prd`, redeploy the Mongo stack, then redeploy the app. `MONGO_ROOT_PASSWORD` is only read on the first start; changing it later also needs `db.changeUserPassword` inside Mongo.
 - WiredTiger cache capped at 0.5 GB.
+- Logs: `mongod --quiet`, healthcheck every 30 seconds, Docker log capped at 3 x 10 MB (since 2026-12-21, after an unbounded log filled the disk; see [vps-deploy.md](vps-deploy.md#disk-full)).
 - A new app: add a row to `ensure-users.js`, a `MONGO_PASSWORD_<APP>` in `shared/prd` and in `ecosystem-infra/prd`, then `MONGO_PASSWORD` in the app's project.
 - Not done yet: scheduled backups of the shared instance.
 
