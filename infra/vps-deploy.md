@@ -33,5 +33,6 @@ State of the VPS hardening (DAN-5), as of 2026-12-21. This repo is public, so no
 
 - Root password: rotated.
 - SSH: key login set up, and **password login kept on purpose** (decision 2026-12-21). Do not switch to key-only without asking Dang. Password login is set in `/etc/ssh/sshd_config.d/50-cloud-init.conf`, which overrides `sshd_config`.
-- Still open (DAN-5): fail2ban for sshd, a firewall (ufw allowing only SSH and HTTP; allow SSH before enabling it), and removing the public iperf3 server. Optional: allow HTTP only from Cloudflare's IP ranges (DAN-21).
+- fail2ban for sshd: installed (2026-12-21).
+- Still open (DAN-5): a firewall (ufw allowing only SSH and HTTP; allow SSH before enabling it), and removing the public iperf3 server. Optional: allow HTTP only from Cloudflare's IP ranges (DAN-21).
 - Every app's host port (8080-8085) binds to `127.0.0.1`; only the host nginx listens publicly.

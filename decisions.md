@@ -4,7 +4,7 @@ Newest first. Each entry: date, decision, reason.
 
 ## 2026-12-21: VPS SSH keeps password login alongside key login
 
-Hardening the VPS (DAN-5): the root password was rotated and Dang added an SSH key, but Dang chose to keep password login enabled too, so SSH is not key-only. Because of that, fail2ban for sshd is required rather than optional, and the remaining hardening is a firewall that allows only SSH and HTTP (Cloudflare terminates HTTPS; app ports are bound to `127.0.0.1`) and removing the public iperf3 server. Deploys are unaffected: they log in with the deploy key from Doppler. Status: [infra/vps-deploy.md](infra/vps-deploy.md#security).
+Hardening the VPS (DAN-5): the root password was rotated and Dang added an SSH key, but Dang chose to keep password login enabled too, so SSH is not key-only. Because of that, fail2ban for sshd is required rather than optional (installed 2026-12-21), and the remaining hardening is a firewall that allows only SSH and HTTP (Cloudflare terminates HTTPS; app ports are bound to `127.0.0.1`) and removing the public iperf3 server. Deploys are unaffected: they log in with the deploy key from Doppler. Status: [infra/vps-deploy.md](infra/vps-deploy.md#security).
 
 ## 2026-12-21: Every container caps its Docker logs
 
