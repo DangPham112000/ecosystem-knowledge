@@ -17,6 +17,7 @@ How every ecosystem app (Event Manager, Journei, News, Bill Splitter, the homepa
 - Click a value (title, time, amount, name) to edit it right there; save on Enter or blur, cancel on Escape. No "Edit" page that re-shows the whole object as a form.
 - Prefer undo over "Are you sure?" dialogs. Keep a confirmation only for actions that cannot be undone (deleting a splitter with expenses, a plan with activities) and state what will be lost.
 - Changes save immediately; show a quiet "Saved" or an inline error, never a full-page reload.
+- Reference implementation: Event Manager's `InlineText` / `InlineTime` / `InlineIconButton` (`frontend/src/components/events/InlineEdit.tsx`) with `useEventUpdate` (`frontend/src/lib/useEventUpdate.ts`), used on the event panel and page (DAN-129, EventManager #36).
 
 ## 3. Few buttons, minimal forms
 
