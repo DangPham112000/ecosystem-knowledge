@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-21: Every container caps its Docker logs
+
+On 2026-12-21 every app lost its database: the VPS disk (20 GB) was full, mostly because the `ecosystem-mongo` container log had reached 6.9 GB (its healthcheck ran `mongosh` every 5 seconds and Mongo logged every connection), and Docker keeps `json-file` logs with no limit by default. Event Manager showed `getaddrinfo ENOTFOUND ecosystem-mongo`. Fix (ecosystem-infra #6): `mongod --quiet`, healthcheck every 30 seconds, and `logging: json-file` with `max-size: 10m`, `max-file: 3` on every ecosystem-infra service. **New services in any repo should set the same `logging:` block.** Troubleshooting steps: [infra/vps-deploy.md](infra/vps-deploy.md#disk-full).
+
 ## 2026-11-20: Use GitHub, Google Cloud and Cloudflare before any other third-party service
 
 Dang does not want to depend on more third-party services. Besides GitHub, the ecosystem uses Google: Dang's Google AI Pro plan comes with monthly Google Cloud credit, and the project `yolo-ecosystem` is already set up (Clerk's Google sign-in, Gemini). Cloudflare (free plan, already used for DNS and TLS) is the third option. So when an app needs a hosted service, first use GitHub (Actions, GHCR), Google Cloud in `yolo-ecosystem`, or Cloudflare's free plan ([infra/cloudflare.md](infra/cloudflare.md)). The first case is uptime monitoring for Journei (DAN-65): a Cloud Monitoring uptime check on `/health` instead of UptimeRobot or Better Stack, because a monitor on the VPS itself cannot report the VPS going down. Details in [infra/google-cloud.md](infra/google-cloud.md).
