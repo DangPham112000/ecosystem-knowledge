@@ -26,3 +26,15 @@ The VPS root disk is 20 GB. When it fills, Mongo stops and every app fails; a st
 - Never run `docker volume prune` or `docker system prune --volumes`: the Mongo data lives in a volume.
 - Then `docker restart ecosystem-mongo` (`docker compose up -d` does not restart a container that is still running but stuck) and check each app.
 - Every service caps its Docker logs (`logging: json-file`, `max-size: 10m`, `max-file: 3`); add that block to any new service.
+
+## Security
+
+VPS hardening (DAN-5, done 2026-12-21). This repo is public, so no IPs, users or passwords here.
+
+- Root password: rotated.
+- SSH: key login set up, and **password login kept on purpose** (decision 2026-12-21). Do not switch to key-only without asking Dang. Password login is set in `/etc/ssh/sshd_config.d/50-cloud-init.conf`, which overrides `sshd_config`.
+- fail2ban for sshd: installed (2026-12-21).
+- Firewall: ufw denies incoming except 22 (SSH) and 80 (HTTP), IPv4 and IPv6 (2026-12-21). A new public port needs `ufw allow`; host ports for apps stay on `127.0.0.1`.
+- iperf3 (a network speed-test server that was public on 5201) removed (2026-12-21).
+- Still open (DAN-21, optional): allow HTTP only from Cloudflare's IP ranges.
+- Every app's host port (8080-8085) binds to `127.0.0.1`; only the host nginx listens publicly.

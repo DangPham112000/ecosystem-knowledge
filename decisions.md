@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-21: VPS SSH keeps password login alongside key login
+
+Hardening the VPS (DAN-5): the root password was rotated and Dang added an SSH key, but Dang chose to keep password login enabled too, so SSH is not key-only. Because of that, fail2ban for sshd is required rather than optional (installed 2026-12-21). The same day ufw was enabled allowing only SSH and HTTP (Cloudflare terminates HTTPS; app ports are bound to `127.0.0.1`) and the public iperf3 server was removed, which closed DAN-5. Deploys are unaffected: they log in with the deploy key from Doppler. Status: [infra/vps-deploy.md](infra/vps-deploy.md#security).
+
 ## 2026-12-21: Every container caps its Docker logs
 
 On 2026-12-21 every app lost its database: the VPS disk (20 GB) was full, mostly because the `ecosystem-mongo` container log had reached 6.9 GB (its healthcheck ran `mongosh` every 5 seconds and Mongo logged every connection), and Docker keeps `json-file` logs with no limit by default. Event Manager showed `getaddrinfo ENOTFOUND ecosystem-mongo`. Fix (ecosystem-infra #6): `mongod --quiet`, healthcheck every 30 seconds, and `logging: json-file` with `max-size: 10m`, `max-file: 3` on every ecosystem-infra service. **New services in any repo should set the same `logging:` block.** Troubleshooting steps: [infra/vps-deploy.md](infra/vps-deploy.md#disk-full).
