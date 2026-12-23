@@ -41,7 +41,7 @@ How every ecosystem app (Event Manager, Journei, News, Bill Splitter, the homepa
 
 ## 5. Visual baseline: liquid glass
 
-The shared look is Bill Splitter's "liquid glass" style on Event Manager's palette (orange primary, violet-tinted neutrals, Geist): translucent blurred panes, capsule buttons, `rounded-3xl` cards, solid fallbacks for `prefers-reduced-transparency`. Copy the `glass*` utilities and token values from Bill Splitter's `frontend/src/index.css` rather than inventing new ones. The homepage and Event Manager already use it; Journei and News adopt it when redesigned. Details: decisions.md entries of 2026-11-10 and 2026-11-12.
+The shared look is Bill Splitter's "liquid glass" style on Event Manager's palette (orange primary, violet-tinted neutrals, Geist): translucent panes over a soft colored backdrop, capsule buttons, `rounded-3xl` cards, solid fallbacks for `prefers-reduced-transparency`. Copy the `glass*` utilities and token values from Bill Splitter's `frontend/src/index.css` rather than inventing new ones. **Only open dialogs, sheets and pickers use `backdrop-filter` (`glass-popup`)**: blur on page panes, buttons, bars or full-screen overlays makes hover and scroll slow. Bars that content scrolls under use the opaque `glass-strong` instead. The homepage and Event Manager already use it; Journei and News adopt it when redesigned. Details: decisions.md entries of 2026-11-10 and 2026-11-12.
 
 ## 6. MCP tool design
 
