@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-23: Bill Splitter takes expenses in any currency and settles in VND
+
+Dang decided that the currency chosen for a splitter is only the default for new expenses, not a rule. An expense paid in another currency (10 ¥) shows an estimate in VND from the day's rate, and the user enters the exact amount later, once the bank's conversion fees are known (DAN-111 to DAN-113, bill-splitter #33). For other apps: **`Splitter.currency` no longer says what balances are in; read `Splitter.settlementCurrency`** (VND for new splitters). `amount` is always in the settlement currency and may be an estimate (`original.estimated`). An app that needs exchange rates calls Bill Splitter's `exchangeRate(from, to)` instead of adding its own provider.
+
 ## 2026-12-23: Event Manager shows which events have a bill, asked live from Bill Splitter
 
 Dang wants to see at a glance whether an event already has a bill. Event Manager marks those events with a green receipt on the calendar and a green "Bill" tag in the list, and the event's button turns from "Split costs" into a green "Open bill". Event Manager stores no reference: its backend asks Bill Splitter's `splittersOfEvents(eventManagerEventIds)` with the user's session token, so linking, unlinking and deleting a bill never leave a stale mark. Calls between the two apps now go both ways, and Bill Splitter's backend has its own alias on the `ecosystem` network, `http://bill-splitter-backend:4000/graphql`, which other apps should use too (Journei, DAN-94). When Bill Splitter is down, Event Manager works without the marks. Green (`--success`, `--success-soft`) means "has a bill"; orange and the dashed outline keep meaning joined and interested.
