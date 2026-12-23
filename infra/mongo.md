@@ -20,7 +20,15 @@ One `mongo:7` container, `ecosystem-mongo`, with authentication on, deployed to 
 - WiredTiger cache capped at 0.5 GB.
 - Logs: `mongod --quiet`, healthcheck every 30 seconds, Docker log capped at 3 x 10 MB (since 2026-12-21, after an unbounded log filled the disk; see [vps-deploy.md](vps-deploy.md#disk-full)).
 - A new app: add a row to `ensure-users.js`, a `MONGO_PASSWORD_<APP>` in `shared/prd` and in `ecosystem-infra/prd`, then `MONGO_PASSWORD` in the app's project.
-- Not done yet: scheduled backups of the shared instance.
+
+## Backups
+
+_DAN-64, 2026-12-24. Active once the one-time Google Cloud setup has been run and the ecosystem-infra pull request is merged; check the workflow's latest run._
+
+- `.github/workflows/backup.yml` in `ecosystem-infra`, daily at 01:17 Vietnam time or by hand. It covers every database, so a new app needs no backup of its own.
+- Each dump is restored into a throwaway MongoDB and its document counts compared before the upload. The newest 30 are kept in a private Cloud Storage bucket (see [google-cloud.md](google-cloud.md)).
+- A failed run opens the issue "MongoDB backup failed" in `ecosystem-infra`.
+- Restoring one app or everything: steps in the `ecosystem-infra` README.
 
 ## Move from per-app containers (2026-10-25)
 
