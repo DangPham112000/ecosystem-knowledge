@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-23: Personal expenses in Bill Splitter are visible only to the person who added them
+
+Dang asked for a way to track what a trip cost one person, including things bought just for themselves, which other people must not see (DAN-135). Bill Splitter keeps them in a separate collection from the group's transactions, and no role gives access, not even admin. They belong to the account, or to the device when the name was picked without signing in, because anyone with the join link can pick any name. For other apps: the total cost of a trip for a user (e.g. a Journei trip budget) is `Splitter.mySpending`, read with that user's own session token. Never show it to other members of the trip or copy it into data they can see.
+
 ## 2026-12-23: Bill Splitter members can edit their own expenses from any device they are signed in on
 
 Dang decided (DAN-47) that the account proves who someone is, so a member whose name is linked to their account may change or delete their own expenses from any signed-in device, and so may their AI agent. Members who are not signed in stay bound to the device an expense was added on. One limit: anyone with a join link can claim a name nobody has linked, so entries made on other devices before the claim stay bound to those devices. This replaces the part of the 2026-11-15 "AI agent" entry that said only the agent, the admin and treasurers can edit what an agent added.
