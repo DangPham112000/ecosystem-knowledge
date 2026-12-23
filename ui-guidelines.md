@@ -24,3 +24,15 @@ Implementation notes:
 - A disabled `<button>` receives no pointer events, so wrap it in an element that takes hover and tap, and give the child `pointer-events: none`. Make the wrapper focusable and link the tooltip with `aria-describedby`.
 - Keep the tooltip inside the screen (clamp to the viewport edges, flip below when there is no room above).
 - Reference implementation: `DisabledReason` in Bill Splitter (`frontend/src/components/DisabledReason.tsx`, bill-splitter #19). Copy it rather than inventing a new pattern. Apps on shadcn/Base UI (Journei) can build the same behaviour on their Tooltip/Popover primitives as long as tap works.
+
+## Opens like an app from the iPhone Home Screen
+
+_Added on 2026-12-23 (Dang: a pinned Event Manager looked like an app, a pinned Bill Splitter like a Safari page)._
+
+- `index.html` has `apple-mobile-web-app-capable`, `apple-mobile-web-app-title`, an opaque 180×180 `apple-touch-icon` PNG and `viewport-fit=cover`. iOS reads them when the icon is added, so people must remove and add the icon again after a change.
+- Status bar style: `default` for an app that follows light and dark mode. `black-translucent` always writes white text, so it only suits an app that is always dark.
+- Anything fixed to the top or bottom leaves room with `env(safe-area-inset-*)`.
+- The app has its own storage. Since iOS 17.2 iOS copies Safari's cookies into it once, when it is added; localStorage is never copied. State that must carry over belongs in a cookie (Bill Splitter's `bs_device`).
+- Links from a chat open in Safari, never in the app. Links from the app to other sites open Safari with `openInSafari` (Event Manager `frontend/src/lib/openInSafari.ts`, DAN-139).
+- There is no reload button: refresh the data on screen when the person comes back, or offer pull to refresh, but never reload a form being typed in. Reference: Bill Splitter's `frontend/src/lib/homeScreenApp.ts`.
+- Status on 2026-12-23: Event Manager and Bill Splitter; Journei and News not checked.
