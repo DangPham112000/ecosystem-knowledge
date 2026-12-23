@@ -30,6 +30,7 @@ Implementation notes:
 _Added on 2026-12-23 (Dang: a pinned Event Manager looked like an app, a pinned Bill Splitter like a Safari page)._
 
 - `index.html` has `apple-mobile-web-app-capable`, `apple-mobile-web-app-title`, an opaque 180×180 `apple-touch-icon` PNG and `viewport-fit=cover`. iOS reads them when the icon is added, so people must remove and add the icon again after a change.
+- nginx answers a missing static file (`.png`, `.js`, …) with 404, never with the `index.html` fallback. Cloudflare caches those extensions for hours, so a request made before a new icon is deployed leaves HTML cached under the icon's URL. If that has happened, give the icon a new file name (Event Manager DAN-140, `nginx/default.conf`). On 2026-12-23 Bill Splitter and News still fell back to `index.html`.
 - Status bar style: `default` for an app that follows light and dark mode. `black-translucent` always writes white text, so it only suits an app that is always dark.
 - Anything fixed to the top or bottom leaves room with `env(safe-area-inset-*)`.
 - The app has its own storage. Since iOS 17.2 iOS copies Safari's cookies into it once, when it is added; localStorage is never copied. State that must carry over belongs in a cookie (Bill Splitter's `bs_device`).
