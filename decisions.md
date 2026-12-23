@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-23: Event Manager shows which events have a bill, asked live from Bill Splitter
+
+Dang wants to see at a glance whether an event already has a bill. Event Manager marks those events with a green receipt on the calendar and a green "Bill" tag in the list, and the event's button turns from "Split costs" into a green "Open bill". Event Manager stores no reference: its backend asks Bill Splitter's `splittersOfEvents(eventManagerEventIds)` with the user's session token, so linking, unlinking and deleting a bill never leave a stale mark. Calls between the two apps now go both ways, and Bill Splitter's backend has its own alias on the `ecosystem` network, `http://bill-splitter-backend:4000/graphql`, which other apps should use too (Journei, DAN-94). When Bill Splitter is down, Event Manager works without the marks. Green (`--success`, `--success-soft`) means "has a bill"; orange and the dashed outline keep meaning joined and interested.
+
 ## 2026-12-23: A splitter and its event stay linked, however the splitter was made
 
 Dang wants a bill and its event to be linked to each other. Event Manager's "Split costs" already opened the event's own splitter, but one made by an AI agent, or in Bill Splitter without picking an event, had no link, so the button created a second one. Now (bill-splitter #28, extends DAN-96) the button first offers the user's unlinked splitters with the same name or overlapping days, the admin can link or unlink an event on the edit page, and agents pass `eventId` to `create_splitter` or call `link_splitter_to_event`. Still one splitter per event, and Event Manager still stores no splitter reference. **Agents that create a splitter for an event in the calendar should always pass its id.** A pattern other apps may need: MCP requests carry no Clerk session token, so an app cannot call another app for the user from its MCP tools. Bill Splitter stores the agent's link as a request and confirms it at the user's next signed-in visit from the event, only if the splitter's admin takes part in that event.
