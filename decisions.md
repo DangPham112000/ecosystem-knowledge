@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-23: A splitter and its event stay linked, however the splitter was made
+
+Dang wants a bill and its event to be linked to each other. Event Manager's "Split costs" already opened the event's own splitter, but one made by an AI agent, or in Bill Splitter without picking an event, had no link, so the button created a second one. Now (bill-splitter #28, extends DAN-96) the button first offers the user's unlinked splitters with the same name or overlapping days, the admin can link or unlink an event on the edit page, and agents pass `eventId` to `create_splitter` or call `link_splitter_to_event`. Still one splitter per event, and Event Manager still stores no splitter reference. **Agents that create a splitter for an event in the calendar should always pass its id.** A pattern other apps may need: MCP requests carry no Clerk session token, so an app cannot call another app for the user from its MCP tools. Bill Splitter stores the agent's link as a request and confirms it at the user's next signed-in visit from the event, only if the splitter's admin takes part in that event.
+
 ## 2026-12-23: Personal expenses in Bill Splitter are visible only to the person who added them
 
 Dang asked for a way to track what a trip cost one person, including things bought just for themselves, which other people must not see (DAN-135). Bill Splitter keeps them in a separate collection from the group's transactions, and no role gives access, not even admin. They belong to the account, or to the device when the name was picked without signing in, because anyone with the join link can pick any name. For other apps: the total cost of a trip for a user (e.g. a Journei trip budget) is `Splitter.mySpending`, read with that user's own session token. Never show it to other members of the trip or copy it into data they can see.
