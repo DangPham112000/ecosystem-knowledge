@@ -4,7 +4,7 @@ Newest first. Each entry: date, decision, reason.
 
 ## 2026-12-23: Bill Splitter takes expenses in any currency and settles in VND
 
-Dang decided that the currency chosen for a splitter is only the default for new expenses, not a rule. An expense paid in another currency (10 ¥) shows an estimate in VND from the day's rate, and the user enters the exact amount later, once the bank's conversion fees are known (DAN-111 to DAN-113, bill-splitter #33). For other apps: **`Splitter.currency` no longer says what balances are in; read `Splitter.settlementCurrency`** (VND for new splitters). `amount` is always in the settlement currency and may be an estimate (`original.estimated`). An app that needs exchange rates calls Bill Splitter's `exchangeRate(from, to)` instead of adding its own provider.
+Dang decided that the currency chosen for a splitter is only the default for new expenses, not a rule. An expense paid in another currency (10 ¥) shows an estimate in VND from the day's rate, and the user enters the exact amount later, once the bank's conversion fees are known (DAN-111 to DAN-113, bill-splitter #33). For other apps: **`Splitter.currency` no longer says what balances are in; read `Splitter.settlementCurrency`** (VND for new splitters). `amount` is always in the settlement currency and may be an estimate (`estimated` is true). An app that needs exchange rates calls Bill Splitter's `exchangeRate(from, to)` instead of adding its own provider.
 
 ## 2026-12-23: Event Manager shows which events have a bill, asked live from Bill Splitter
 
