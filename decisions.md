@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-23: Bill Splitter members can edit their own expenses from any device they are signed in on
+
+Dang decided (DAN-47) that the account proves who someone is, so a member whose name is linked to their account may change or delete their own expenses from any signed-in device, and so may their AI agent. Members who are not signed in stay bound to the device an expense was added on. One limit: anyone with a join link can claim a name nobody has linked, so entries made on other devices before the claim stay bound to those devices. This replaces the part of the 2026-11-15 "AI agent" entry that said only the agent, the admin and treasurers can edit what an agent added.
+
 ## 2026-12-21: VPS SSH keeps password login alongside key login
 
 Hardening the VPS (DAN-5): the root password was rotated and Dang added an SSH key, but Dang chose to keep password login enabled too, so SSH is not key-only. Because of that, fail2ban for sshd is required rather than optional (installed 2026-12-21). The same day ufw was enabled allowing only SSH and HTTP (Cloudflare terminates HTTPS; app ports are bound to `127.0.0.1`) and the public iperf3 server was removed, which closed DAN-5. Deploys are unaffected: they log in with the deploy key from Doppler. Status: [infra/vps-deploy.md](infra/vps-deploy.md#security).
