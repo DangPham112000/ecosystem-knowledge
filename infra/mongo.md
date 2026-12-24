@@ -23,7 +23,7 @@ One `mongo:7` container, `ecosystem-mongo`, with authentication on, deployed to 
 
 ## Backups
 
-_DAN-64, 2026-12-24. Active once the one-time Google Cloud setup has been run and the ecosystem-infra pull request is merged; check the workflow's latest run._
+_DAN-64, running since 2026-12-24 (ecosystem-infra #7)._
 
 - `.github/workflows/backup.yml` in `ecosystem-infra`, daily at 01:17 Vietnam time or by hand. It covers every database, so a new app needs no backup of its own.
 - Each dump is restored into a throwaway MongoDB and its document counts compared before the upload. The newest 30 are kept in a private Cloud Storage bucket (see [google-cloud.md](google-cloud.md)).
