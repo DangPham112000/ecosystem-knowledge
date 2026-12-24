@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-24: The wardrobe lives in Journei, and the user's agent picks the outfits
+
+Dang wants to record what they own, from clothes to electronics, and have an AI agent suggest what to wear on a trip by weather and scenery (DAN-143, Journei #62). It is part of Journei rather than a new app, because the suggestion needs the trip's days, places and weather, which Journei already has. Journei calls no AI itself: its MCP tool `get_outfit_context` returns the days, weather and wardrobe in one call, the agent chooses, and `upsert_outfit` saves the choice on the day. **Another app that needs what the user owns asks Journei instead of keeping its own list.**
+
 ## 2026-12-24: Maps come from OpenStreetMap services, not Google Maps
 
 Journei's trip map never loaded in production: every Google call was refused, and the console then said Maps Platform cannot be billed to accounts in our region. Vietnam is on Google's list of prohibited territories, so a new key or project does not help. Dang chose free OpenStreetMap services over Mapbox (needs an account and key) and over hiding the map. **No app should plan on Google Maps, Places or Routes.** Details in [infra/maps.md](infra/maps.md).
