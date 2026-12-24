@@ -35,7 +35,7 @@ events.*      journei         bills          news
 
 App A's backend calls app B's GraphQL API with the user's own Clerk session token, over the `ecosystem` network; A's origin must be in B's `CLERK_AUTHORIZED_PARTIES` (see decisions.md, 2026-10-26). Flows (DAN-94..98):
 
-- Journei → Bill Splitter: create a splitter for a trip with the travellers already invited (DAN-94, waits for Bill Splitter's DAN-35).
+- Journei → Bill Splitter: connect a plan to a splitter or create one, and enter and show the trip's real spending (DAN-144, built 2026-12-24). Creating it with the travellers already invited is left (DAN-94).
 - Journei ↔ Event Manager: itinerary activities appear as calendar events, with overlap checks (DAN-95, built 2026-10-26).
 - Event Manager → Bill Splitter: a splitter for an event, with the attendees as members (DAN-96, built 2026-10-26: a picker in Bill Splitter's form and a "Split costs" button in Event Manager).
 - A shared "people I often go with" contact list.
