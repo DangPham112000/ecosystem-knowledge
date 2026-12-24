@@ -6,6 +6,14 @@ Newest first. Each entry: date, decision, reason.
 
 DAN-64 (ecosystem-infra, `backup/`). One job covers every app's database, so **apps do not write their own scheduled backups**. A GitHub Actions schedule dumps `ecosystem-mongo` over SSH, restores the dump into a throwaway MongoDB to prove it works, then uploads it to a private bucket in `yolo-ecosystem` and keeps the newest 30. It runs on GitHub rather than as cron on the VPS, so the VPS (whose disk has filled up before) stores no dumps and holds no credentials that could delete the backups. GitHub signs in with Workload Identity Federation, without a key; other repos that need Google Cloud from Actions should add a provider to the same `github` pool instead of creating service account keys. A workflow that deletes production data must take its own dump first (Journei's `clear-mongodb.yml` does). Details in [infra/mongo.md](infra/mongo.md#backups).
 
+## 2026-12-23: Journei keeps estimated costs, Bill Splitter keeps real spending
+
+Dang asked for a trip's total cost in Journei, labelled as an estimate so it is not mistaken for money spent (DAN-67, Journei #58). Journei stores estimates per person in VND: `Place.estimatedCost`, `ScheduledActivity.travelCost` and `Plan.otherCosts` (flights). Real expenses, currencies and who owes whom stay in Bill Splitter. **Never copy one into the other or add them together**; an app that shows both labels each.
+
+## 2026-12-23: Weather comes from Open-Meteo, not Google
+
+Google's Weather API has no data for China, where Dang's next trip is. Journei calls Open-Meteo from the browser: no key, no account, 16 days ahead, free for non-commercial use. This is an exception to "Google, GitHub or Cloudflare first" because none of them covers the need. An app that needs weather uses Open-Meteo too, and must credit it with a link.
+
 ## 2026-12-23: Bill Splitter takes expenses in any currency and settles in VND
 
 Dang decided that the currency chosen for a splitter is only the default for new expenses, not a rule. An expense paid in another currency (10 ¥) shows an estimate in VND from the day's rate, and the user enters the exact amount later, once the bank's conversion fees are known (DAN-111 to DAN-113, bill-splitter #33). For other apps: **`Splitter.currency` no longer says what balances are in; read `Splitter.settlementCurrency`** (VND for new splitters). `amount` is always in the settlement currency and may be an estimate (`estimated` is true). An app that needs exchange rates calls Bill Splitter's `exchangeRate(from, to)` instead of adding its own provider.

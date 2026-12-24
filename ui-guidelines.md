@@ -24,3 +24,19 @@ Implementation notes:
 - A disabled `<button>` receives no pointer events, so wrap it in an element that takes hover and tap, and give the child `pointer-events: none`. Make the wrapper focusable and link the tooltip with `aria-describedby`.
 - Keep the tooltip inside the screen (clamp to the viewport edges, flip below when there is no room above).
 - Reference implementation: `DisabledReason` in Bill Splitter (`frontend/src/components/DisabledReason.tsx`, bill-splitter #19). Copy it rather than inventing a new pattern. Apps on shadcn/Base UI (Journei) can build the same behaviour on their Tooltip/Popover primitives as long as tap works.
+
+## Opens like an app from the iPhone Home Screen
+
+_Added on 2026-12-23 (Dang: a pinned Event Manager looked like an app, a pinned Bill Splitter like a Safari page)._
+
+- A web manifest with `display: standalone`, `start_url: /` and `scope: /` instead of `apple-mobile-web-app-capable` (2026-12-24). With only the tag, opening another page of Bill Splitter showed Safari's bars, because iOS had no scope to tell which pages belong to the app. Event Manager still uses the tag.
+- `index.html` also has `apple-mobile-web-app-title`, an opaque 180×180 `apple-touch-icon` PNG and `viewport-fit=cover`. iOS reads them when the icon is added, so people must remove and add the icon again after a change.
+- nginx answers a missing static file (`.png`, `.js`, …) with 404, never with the `index.html` fallback. Cloudflare caches those extensions for hours, so a request made before a new icon is deployed leaves HTML cached under the icon's URL. If that has happened, give the icon a new file name (Event Manager DAN-140, `nginx/default.conf`). On 2026-12-23 Bill Splitter and News still fell back to `index.html`.
+- Status bar style: `default` for an app that follows light and dark mode. `black-translucent` always writes white text, so it only suits an app that is always dark.
+- With `black-translucent`, iOS opens the app one status bar short and leaves an empty strip at the bottom that nothing can draw in. A page sized with `100dvh` or `100%` stays that way. In the Home Screen app only, set `html` and `body` to `height: 100vh`, and iOS grows the app to the full screen; keep `dvh` in a browser tab. Confirmed on an iPhone 11 Pro with iOS 18.3 (Event Manager DAN-141: `home-screen-app` in `frontend/index.html` and `frontend/src/index.css`).
+- Anything fixed to the top or bottom leaves room with `env(safe-area-inset-*)`.
+- The app has its own storage. Since iOS 17.2 iOS copies Safari's cookies into it once, when it is added; localStorage is never copied. State that must carry over belongs in a cookie (Bill Splitter's `bs_device`).
+- Links from a chat open in Safari, never in the app. Links from the app to other sites open Safari with `openInSafari` (Event Manager `frontend/src/lib/openInSafari.ts`, DAN-139).
+- There is no reload button: offer pull to refresh, but never on a form being typed in, and keep the page still when there is nothing to scroll. Reference: `PullToRefresh`, `refreshApp` and `lockPageBounce` in Event Manager (DAN-138; panes scroll) and Bill Splitter (the page scrolls).
+- iOS cannot open one Home Screen app from another: a link from Event Manager to Bill Splitter opens in Event Manager's Safari view.
+- Status on 2026-12-23: Event Manager and Bill Splitter; Journei and News not checked.
