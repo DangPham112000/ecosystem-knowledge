@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-24: Maps come from OpenStreetMap services, not Google Maps
+
+Journei's trip map never loaded in production: every Google call was refused, and the console then said Maps Platform cannot be billed to accounts in our region. Vietnam is on Google's list of prohibited territories, so a new key or project does not help. Dang chose free OpenStreetMap services over Mapbox (needs an account and key) and over hiding the map. **No app should plan on Google Maps, Places or Routes.** Details in [infra/maps.md](infra/maps.md).
+
 ## 2026-12-24: The shared MongoDB is backed up daily to Google Cloud Storage
 
 DAN-64 (ecosystem-infra, `backup/`). One job covers every app's database, so **apps do not write their own scheduled backups**. A GitHub Actions schedule dumps `ecosystem-mongo` over SSH, restores the dump into a throwaway MongoDB to prove it works, then uploads it to a private bucket in `yolo-ecosystem` and keeps the newest 30. It runs on GitHub rather than as cron on the VPS, so the VPS (whose disk has filled up before) stores no dumps and holds no credentials that could delete the backups. GitHub signs in with Workload Identity Federation, without a key; other repos that need Google Cloud from Actions should add a provider to the same `github` pool instead of creating service account keys. A workflow that deletes production data must take its own dump first (Journei's `clear-mongodb.yml` does). Details in [infra/mongo.md](infra/mongo.md#backups).
