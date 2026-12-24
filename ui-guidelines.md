@@ -23,6 +23,7 @@ Implementation notes:
 
 - A disabled `<button>` receives no pointer events, so wrap it in an element that takes hover and tap, and give the child `pointer-events: none`. Make the wrapper focusable and link the tooltip with `aria-describedby`.
 - Keep the tooltip inside the screen (clamp to the viewport edges, flip below when there is no room above).
+- Inside a dialog, render the tooltip in `document.body` (`createPortal`): a dialog with a transform or `backdrop-filter` makes `position: fixed` relative to itself, so the tooltip lands in the wrong place or is cut off. Journei's copy of `DisabledReason` does this.
 - Reference implementation: `DisabledReason` in Bill Splitter (`frontend/src/components/DisabledReason.tsx`, bill-splitter #19). Copy it rather than inventing a new pattern. Apps on shadcn/Base UI (Journei) can build the same behaviour on their Tooltip/Popover primitives as long as tap works.
 
 ## Opens like an app from the iPhone Home Screen
