@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-24: Journei takes the shared "liquid glass" look
+
+Dang asked for Journei to look like Event Manager and Bill Splitter (Journei #64). It copies Bill Splitter's tokens and `glass*` utilities, follows the system light or dark setting like Bill Splitter, and moved to Tailwind v4 so all three apps can share the same CSS. **A change to the shared tokens or glass utilities now has to be made in three `frontend/src/index.css` files**: Event Manager, Bill Splitter and Journei. Maps stay light in dark mode, because route and day colours are drawn for a light map. News is the only app still on its own look.
+
 ## 2026-12-24: The wardrobe lives in Journei, and the user's agent picks the outfits
 
 Dang wants to record what they own, from clothes to electronics, and have an AI agent suggest what to wear on a trip by weather and scenery (DAN-143, Journei #62). It is part of Journei rather than a new app, because the suggestion needs the trip's days, places and weather, which Journei already has. Journei calls no AI itself: its MCP tool `get_outfit_context` returns the days, weather and wardrobe in one call, the agent chooses, and `upsert_outfit` saves the choice on the day. **Another app that needs what the user owns asks Journei instead of keeping its own list.**
@@ -84,7 +88,7 @@ Bill Splitter's receipt scan (DAN-116) is the first external AI API in the ecosy
 
 ## 2026-11-10: Ecosystem apps share Event Manager's theme
 
-Dang asked for Bill Splitter's redesign (bill-splitter #14) to use Event Manager's main color. Event Manager's palette is now the shared look for every app: orange primary `oklch(0.60 0.19 45)` (`oklch(0.68 0.19 45)` in dark mode), violet-tinted neutrals (hue 275) and the Geist font. The tokens use shadcn-style names (`--primary`, `--background`, `--muted-foreground`, ...), so a component looks the same in every app. Source of truth: `frontend/src/index.css` in Event Manager. Bill Splitter copies those values and follows the system light or dark setting, while Event Manager defaults to dark. Journei and News keep their current colors until someone redesigns them; a redesign should start from these tokens.
+Dang asked for Bill Splitter's redesign (bill-splitter #14) to use Event Manager's main color. Event Manager's palette is now the shared look for every app: orange primary `oklch(0.60 0.19 45)` (`oklch(0.68 0.19 45)` in dark mode), violet-tinted neutrals (hue 275) and the Geist font. The tokens use shadcn-style names (`--primary`, `--background`, `--muted-foreground`, ...), so a component looks the same in every app. Source of truth: `frontend/src/index.css` in Event Manager. Bill Splitter copies those values and follows the system light or dark setting, while Event Manager defaults to dark. Journei adopted it on 2026-12-24; News keeps its current colors until someone redesigns it; a redesign should start from these tokens.
 
 ## 2026-10-26: Bill Splitter creates splitters from Event Manager events; attendees become linked members
 
