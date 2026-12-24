@@ -9,6 +9,7 @@ One Google Cloud project for the whole ecosystem: **`yolo-ecosystem`** (project 
 | Google sign-in for the shared Clerk app | 2026-10-24 (DAN-82) | Custom OAuth credentials, consent screen External and published. See [clerk.md](clerk.md). |
 | Uptime checks | 2026-11-20 (DAN-65) | Cloud Monitoring uptime check `journei-health`: HTTPS `https://journei.dantepham.site/health` (Journei #56) every 5 minutes from several regions, passes only on 2xx containing `"status":"ok"`. Alerting policy `Journei down` emails Dang after 5 minutes of failures. Runs outside the VPS, so it also catches the whole VPS going down. Other apps: add a `/health` endpoint and their own uptime check the same way. |
 | Gemini API for Bill Splitter receipt OCR | 2026-11-12 (set up; code in DAN-116) | Gemini API (Generative Language API) enabled, Tier 1 (paid). Key `bill-splitter-receipt-ocr`, restricted to that API, stored as `GEMINI_API_KEY` in Doppler `bill-splitter/prd`. |
+| Trip map in Journei | 2026-12-23 (DAN-67, Journei #58) | Browser key `VITE_GOOGLE_MAPS_API_KEY` in Doppler `journei/prd`. It must allow Maps JavaScript API, Places API (New) and Routes API, and be restricted to Journei's domain. Not confirmed yet: which project the key belongs to, and whether all three APIs are on. |
 
 ## Billing
 
