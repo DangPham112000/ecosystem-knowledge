@@ -29,6 +29,7 @@ _Last updated: 2026-12-24._
 | [infra/core-users.md](infra/core-users.md) | `core.users` and the Clerk webhook service |
 | [infra/cloudflare.md](infra/cloudflare.md) | Cloudflare: DNS, TLS and free-plan candidates |
 | [infra/google-cloud.md](infra/google-cloud.md) | Google Cloud project `yolo-ecosystem`: OAuth, Gemini, billing |
+| [infra/maps.md](infra/maps.md) | Maps, place search and routes from OpenStreetMap services (Google Maps is not available to us) |
 | [linear.md](linear.md) | Linear project, milestones, key issues |
 | [apps/event-manager.md](apps/event-manager.md) | Event Manager |
 | [apps/journei.md](apps/journei.md) | Journei (Journey Planner) |
