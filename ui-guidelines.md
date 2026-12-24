@@ -37,6 +37,7 @@ _Added on 2026-12-23 (Dang: a pinned Event Manager looked like an app, a pinned 
 - Anything fixed to the top or bottom leaves room with `env(safe-area-inset-*)`.
 - The app has its own storage. Since iOS 17.2 iOS copies Safari's cookies into it once, when it is added; localStorage is never copied. State that must carry over belongs in a cookie (Bill Splitter's `bs_device`).
 - Links from a chat open in Safari, never in the app. Links from the app to other sites open Safari with `openInSafari` (Event Manager `frontend/src/lib/openInSafari.ts`, DAN-139).
-- There is no reload button: offer pull to refresh, but never on a form being typed in, and keep the page still when there is nothing to scroll. Reference: `PullToRefresh`, `refreshApp` and `lockPageBounce` in Event Manager (DAN-138; panes scroll) and Bill Splitter (the page scrolls).
+- There is no reload button: offer pull to refresh, but never on a form being typed in, and keep the page still when there is nothing to scroll. Reference: `PullToRefresh`, `refreshApp` and `lockPageBounce` in Event Manager (DAN-138; panes scroll) and Bill Splitter (the page scrolls). An app with fields edited in place holds back the reload for a new version while one has unsaved text (`refreshApp` in Journei).
 - iOS cannot open one Home Screen app from another: a link from Event Manager to Bill Splitter opens in Event Manager's Safari view.
-- Status on 2026-12-23: Event Manager and Bill Splitter; Journei and News not checked.
+- A full screen button on a map (MapLibre) has no real full screen on an iPhone: the map only grows over the page, so lift it above a sticky header, or the button that closes it is hidden (Journei `ItineraryView`). A pull on a map must move the map, not refresh.
+- Status on 2026-12-24: Event Manager, Bill Splitter and Journei; News not checked.
