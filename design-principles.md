@@ -50,6 +50,7 @@ Rules for every app's MCP server, so an agent can do everything the forms do, sa
 ### Server
 
 - Endpoint `POST /mcp`, Streamable HTTP, stateless (a fresh server per request) as in Event Manager and Journei.
+- OAuth metadata lists `scopes_supported: ['profile', 'email']`, or claude.ai may fail to connect (see [infra/clerk.md](infra/clerk.md)). Test a new server by adding it as a connector, not only by calling it.
 - **Two ways in:** Clerk OAuth (for claude.ai and other connector UIs) and a personal API key (for headless bots and scripts, e.g. Event Manager `emk_`, News `nwk_`, Bill Splitter `bsk_`). An app that has only one of them should add the other. Only the app itself may create or revoke keys: refuse session tokens issued to another ecosystem app (Event Manager `requireOwnApp`, Bill Splitter the same).
 - **Apps with device-bound rights** (Bill Splitter) give each account one server-side "AI agent" device, so every write has a device on record. The agent has the rights of the signed-in account, not of an anonymous device.
 - **Server `instructions` give the agent its context**, built per request: whose data this is, the current time and the user's time zone, the format for times (ISO 8601 with offset), and the app's rules in one line each (for example "only events the user created can be updated"). Event Manager's `createMcpServer` is the model.
