@@ -11,7 +11,7 @@ Cloudflare is the ecosystem's third platform, after GitHub and Google Cloud (dec
 
 Not set up yet. Check current free-plan limits before relying on them:
 
-- **R2** object storage (free storage allowance, no egress fees): an alternative to Google Cloud Storage for MongoDB backups (DAN-64).
+- **R2** object storage (free storage allowance, no egress fees): not used; MongoDB backups went to Google Cloud Storage (DAN-64).
 - **Workers** with Cron Triggers: small scheduled jobs and pings that run off the VPS, for example a second uptime probe.
 - **Pages**: static sites such as the homepage.
 - **Turnstile**: free CAPTCHA if a public form needs one.
