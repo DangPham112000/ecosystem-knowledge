@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-24: A trip's real spending is shown and entered in Journei, but stays in Bill Splitter
+
+Dang wants lists of things to prepare and buy for a trip in Journei, and what they cost to be in sync with Bill Splitter (DAN-144, extends DAN-94). A Journei plan is connected to one splitter, and each item keeps only a reference to its expense. Journei writes an expense straight into Bill Splitter (shared equally, or personal) and reads every amount live, so a change or delete in either app shows in both and there is no sync job. The rule of 2026-12-23 holds: estimates stay in Journei, real spending in Bill Splitter, and the two are labelled and never added together. Patterns for other apps: **an app calling Bill Splitter for a signed-in user needs no device id** (the entry is recorded on a server-side device named after the app, such as "Journei"), and **a call that adds an expense should send a `requestId`**, so that repeating it after a timeout does not add it twice. Agents connect the two themselves: add the expense with Bill Splitter's MCP, then pass its id to Journei's `update_trip_item`.
+
 ## 2026-12-24: The wardrobe lives in Journei, and the user's agent picks the outfits
 
 Dang wants to record what they own, from clothes to electronics, and have an AI agent suggest what to wear on a trip by weather and scenery (DAN-143, Journei #62). It is part of Journei rather than a new app, because the suggestion needs the trip's days, places and weather, which Journei already has. Journei calls no AI itself: its MCP tool `get_outfit_context` returns the days, weather and wardrobe in one call, the agent chooses, and `upsert_outfit` saves the choice on the day. **Another app that needs what the user owns asks Journei instead of keeping its own list.**
