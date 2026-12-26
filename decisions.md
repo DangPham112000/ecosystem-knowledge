@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-26: Journei's agents may delete
+
+Dang asked for delete tools in Journei's MCP, after an agent could not remove lost gloves from the wardrobe. This replaces the rule that Journei exposes no deletes. Because these deletes cannot be undone, the tools carry `destructiveHint`, return what was deleted, and refuse the first time when more would be lost than the thing named; a whole plan needs its exact title. A delete over MCP cannot reach Event Manager (the OAuth token is not accepted there), so the result lists the calendar events that stay, for the agent to remove with `delete_event`. Expenses stay in Bill Splitter. **Other apps should use the same pattern** ([design-principles.md](design-principles.md), section 6). Bill Splitter still exposes no deletes; nothing was decided for it.
+
 ## 2026-12-24: A trip's real spending is shown and entered in Journei, but stays in Bill Splitter
 
 Dang wants lists of things to prepare and buy for a trip in Journei, and what they cost to be in sync with Bill Splitter (DAN-144, extends DAN-94). A Journei plan is connected to one splitter, and each item keeps only a reference to its expense. Journei writes an expense straight into Bill Splitter (shared equally, or personal) and reads every amount live, so a change or delete in either app shows in both and there is no sync job. The rule of 2026-12-23 holds: estimates stay in Journei, real spending in Bill Splitter, and the two are labelled and never added together. Patterns for other apps: **an app calling Bill Splitter for a signed-in user needs no device id** (the entry is recorded on a server-side device named after the app, such as "Journei"), and **a call that adds an expense should send a `requestId`**, so that repeating it after a timeout does not add it twice. Agents connect the two themselves: add the expense with Bill Splitter's MCP, then pass its id to Journei's `update_trip_item`.
