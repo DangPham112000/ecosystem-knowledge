@@ -2,9 +2,13 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-27: Every new feature ships with its full set of MCP tools
+
+Dang's rule for every app: when building a new feature, always implement all of its MCP functions for agents, in the same piece of work. That means reading, creating, updating and deleting each kind of data the feature adds, not only what the first use needs. Reason: Journei's wardrobe shipped without photo upload and delete tools, and each gap was only found when an agent could not do what Dang asked. The checklist is in [design-principles.md](design-principles.md), section 4.
+
 ## 2026-12-26: Journei's agents may delete
 
-Dang asked for delete tools in Journei's MCP, after an agent could not remove lost gloves from the wardrobe. This replaces the rule that Journei exposes no deletes. Because these deletes cannot be undone, the tools carry `destructiveHint`, return what was deleted, and refuse the first time when more would be lost than the thing named; a whole plan needs its exact title. A delete over MCP cannot reach Event Manager (the OAuth token is not accepted there), so the result lists the calendar events that stay, for the agent to remove with `delete_event`. Expenses stay in Bill Splitter. **Other apps should use the same pattern** ([design-principles.md](design-principles.md), section 6). Bill Splitter still exposes no deletes; nothing was decided for it.
+Dang asked for delete tools in Journei's MCP, after an agent could not remove lost gloves from the wardrobe. This replaces the rule that Journei exposes no deletes. Because these deletes cannot be undone, the tools carry `destructiveHint`, return what was deleted, and refuse the first time when more would be lost than the thing named; a whole plan needs its exact title. A delete over MCP cannot reach Event Manager (the OAuth token is not accepted there), so the result lists the calendar events that stay, for the agent to remove with `delete_event`. Expenses stay in Bill Splitter. **Other apps should use the same pattern** ([design-principles.md](design-principles.md), section 6). Bill Splitter does not expose deletes yet.
 
 ## 2026-12-24: A trip's real spending is shown and entered in Journei, but stays in Bill Splitter
 

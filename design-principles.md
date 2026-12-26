@@ -34,7 +34,8 @@ How every ecosystem app (Event Manager, Journei, News, Bill Splitter, the homepa
 
 ## 4. Agent-first: everything a form does, a tool does
 
-- **Parity rule:** any create or edit the UI offers is also an MCP tool, with the same validation and the same defaults. A new form field is not done until the matching tool accepts it. Deletes have their own rule (see section 6).
+- **Parity rule:** anything the user can do in the UI is also an MCP tool, with the same validation and the same defaults. A new form field is not done until the matching tool accepts it.
+- **A new feature is not done until its MCP tools are complete** (Dang, 2026-12-27). For every kind of data it adds, ship the tools to list or get, create, update **and delete** together with the UI, plus the feature's other actions (photos, links to another app, ...). Deletes follow the safeguards in section 6. In the same work, update the server `instructions` and the per-app table in section 7. If an action cannot be a tool, say why in the PR and in that table.
 - **Agents also inform.** Read and check tools let the agent answer "am I free Saturday?", "who still owes me?", "what's new about running?" without the user opening the app. The best example today is Event Manager: `create_event` checks overlaps itself and refuses with the conflicting events, and `check_availability` / `find_conflicts` let the agent look before it writes.
 - **The UI and the agent share one backend path.** MCP tools call the same resolvers or data layer as GraphQL (Journei's tools call the resolvers; Event Manager's call the shared data source), so ownership checks and rules exist once.
 - What the agent did should be visible in the UI the next time the user looks, with nothing to refresh by hand.
