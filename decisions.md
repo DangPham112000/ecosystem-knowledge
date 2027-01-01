@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2027-01-01: Lost things are kept on record in Journei, not deleted
+
+Dang wants to look back at belongings they lost instead of removing them from the app. Journei marks a wardrobe item with the day and the circumstances of the loss and lists it under "Lost items"; deleting for good stays as a separate choice. **For agents in every app:** when the user says something in the wardrobe was lost, use `update_wardrobe_item` with `lostOn`, not `delete_wardrobe_item`.
+
 ## 2026-12-27: Every new feature ships with its full set of MCP tools
 
 Dang's rule for every app: when building a new feature, always implement all of its MCP functions for agents, in the same piece of work. That means reading, creating, updating and deleting each kind of data the feature adds, not only what the first use needs. Reason: Journei's wardrobe shipped without photo upload and delete tools, and each gap was only found when an agent could not do what Dang asked. The checklist is in [design-principles.md](design-principles.md), section 4.
